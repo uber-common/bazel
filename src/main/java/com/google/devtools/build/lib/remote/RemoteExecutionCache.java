@@ -131,6 +131,24 @@ public class RemoteExecutionCache extends CombinedCache {
     super(checkNotNull(remoteCacheClient), diskCacheClient, options, digestUtil, chunking);
   }
 
+  public RemoteExecutionCache(
+      RemoteCacheClient remoteCacheClient,
+      @Nullable DiskCacheClient diskCacheClient,
+      List<RemoteCacheClient> secondaryRemoteCacheClients,
+      boolean secondaryRemoteCachesFindMissingBlobs,
+      RemoteOptions options,
+      DigestUtil digestUtil,
+      ChunkLocationMap chunkLocationMap) {
+    super(
+        checkNotNull(remoteCacheClient),
+        diskCacheClient,
+        secondaryRemoteCacheClients,
+        secondaryRemoteCachesFindMissingBlobs,
+        options,
+        digestUtil,
+        chunkLocationMap);
+  }
+
   @VisibleForTesting
   void setRemotePathChecker(RemotePathChecker remotePathChecker) {
     this.remotePathChecker = remotePathChecker;
