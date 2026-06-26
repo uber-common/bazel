@@ -43,6 +43,7 @@ java_library(
         "//src/main/protobuf:deps_java_proto",
         "//third_party:auto_value",
         "//third_party:guava",
+        "//third_party:jsr305",
         "//third_party:tomcat_annotations_api",
     ],
 )
@@ -79,6 +80,7 @@ java_library(
         ":plugins",
         "//src/main/protobuf:java_compilation_java_proto",
         "//third_party:guava",
+        "//third_party:jsr305",
     ],
 )
 
