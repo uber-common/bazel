@@ -46,7 +46,6 @@ import com.sun.tools.javac.util.Log;
 import com.sun.tools.javac.util.Log.WriterKind;
 import com.sun.tools.javac.util.Name;
 import com.sun.tools.javac.util.Names;
-import java.io.File;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.io.UncheckedIOException;
@@ -139,7 +138,8 @@ public final class StrictJavaDepsPlugin extends BlazeJavaCompilerPlugin {
     implicitDependencyExtractor =
         new ImplicitDependencyExtractor(
             dependencyModule.getImplicitDependenciesMap(),
-            dependencyModule.getPlatformJars());
+            dependencyModule.getPlatformJars(),
+            dependencyModule.getWorkDir());
     checkingTreeScanner = context.get(CheckingTreeScanner.class);
     if (checkingTreeScanner == null) {
       checkingTreeScanner =
@@ -234,6 +234,7 @@ public final class StrictJavaDepsPlugin extends BlazeJavaCompilerPlugin {
   private static class CheckingTreeScanner extends TreeScanner {
 
     private final ImmutableSet<Path> directJars;
+    private final DependencyModule dependencyModule;
 
     /** Strict deps diagnostics. */
     private final List<SjdDiagnostic> diagnostics;
@@ -272,6 +273,7 @@ public final class StrictJavaDepsPlugin extends BlazeJavaCompilerPlugin {
         JavaFileManager fileManager,
         Names names) {
       this.directJars = dependencyModule.directJars();
+      this.dependencyModule = dependencyModule;
       this.diagnostics = diagnostics;
       this.missingTargets = missingTargets;
       this.directDependenciesMap = dependencyModule.getExplicitDependenciesMap();
@@ -338,11 +340,9 @@ public final class StrictJavaDepsPlugin extends BlazeJavaCompilerPlugin {
         // Also update the dependency proto
         Dependency dep =
             Dependency.newBuilder()
-                // Path.toString uses the platform separator (`\` on Windows), but the proto must
-                // use the same separator as in the arguments.
-                //
                 // An empty path is OK in the cases we produce it. See readJarOwnerFromManifest.
-                .setPath(jar.pathOrEmpty().toString().replace(File.separatorChar, '/'))
+                .setPath(
+                    DependencyModule.stripWorkDir(dependencyModule.getWorkDir(), jar.pathOrEmpty()))
                 .setKind(Dependency.Kind.EXPLICIT)
                 .build();
         directDependenciesMap.put(jar.pathOrEmpty(), dep);
