@@ -1177,12 +1177,12 @@
     "@@rules_jvm_external+//:extensions.bzl%maven": {
       "general": {
         "bzlTransitiveDigest": "L7c5et47NQ74TA3qvxui1iWlulW7oMivzkcIoU7vwHU=",
-        "usagesDigest": "TQxrDmjWHaWJFtmdYGnfXlzk/Rn1njTwK/ej2fGaiaA=",
+        "usagesDigest": "f2PgAmIUXNOvJ7TB3DywK0qcFgDRdoPph7UqtImLyIs=",
         "recordedInputs": [
           "REPO_MAPPING:grpc-java+,com_google_protobuf protobuf+",
           "REPO_MAPPING:grpc-java+,io_grpc_grpc_java grpc-java+",
           "REPO_MAPPING:rules_jvm_external+,bazel_tools bazel_tools",
-          "FILE:@@//maven_install.json 73f376b5837fa1bdf89ba1d0ee1d7c4817689be379ce454c3bfb31840ea1f7a7",
+          "FILE:@@//maven_install.json 9e998e260d55df75477bac8bc428377688383b3aa2b599c6fe4c7e9691a98fe9",
           "FILE:@@stardoc+//maven_install.json 25f3c138ca52c61e0e7a564fe21f5709261b33d78d35427b6c18d7aa202d973b",
           "FILE:@@rules_jvm_external+//rules_jvm_external_deps_install.json cafb5d2d8119391eb2b322ce3840d3352ea82d496bdb8cbd4b6779ec4d044dda"
         ],
@@ -1221,11 +1221,10 @@
                 "{ \"group\": \"com.google.code.findbugs\", \"artifact\": \"jsr305\", \"version\": \"3.0.2\" }",
                 "{ \"group\": \"com.google.code.gson\", \"artifact\": \"gson\", \"version\": \"2.10.1\" }",
                 "{ \"group\": \"com.google.code.java-allocation-instrumenter\", \"artifact\": \"java-allocation-instrumenter\", \"version\": \"3.3.4\" }",
-                "{ \"group\": \"com.google.errorprone\", \"artifact\": \"error_prone_annotation\", \"version\": \"2.32.0\" }",
-                "{ \"group\": \"com.google.errorprone\", \"artifact\": \"error_prone_annotations\", \"version\": \"2.32.0\" }",
-                "{ \"group\": \"com.google.errorprone\", \"artifact\": \"error_prone_check_api\", \"version\": \"2.32.0\" }",
-                "{ \"group\": \"com.google.errorprone\", \"artifact\": \"error_prone_core\", \"version\": \"2.32.0\" }",
-                "{ \"group\": \"com.google.errorprone\", \"artifact\": \"error_prone_type_annotations\", \"version\": \"2.32.0\" }",
+                "{ \"group\": \"com.google.errorprone\", \"artifact\": \"error_prone_annotation\", \"version\": \"2.53.0\" }",
+                "{ \"group\": \"com.google.errorprone\", \"artifact\": \"error_prone_annotations\", \"version\": \"2.53.0\" }",
+                "{ \"group\": \"com.google.errorprone\", \"artifact\": \"error_prone_check_api\", \"version\": \"2.53.0\" }",
+                "{ \"group\": \"com.google.errorprone\", \"artifact\": \"error_prone_core\", \"version\": \"2.53.0\" }",
                 "{ \"group\": \"com.google.flogger\", \"artifact\": \"flogger\", \"version\": \"0.5.1\" }",
                 "{ \"group\": \"com.google.flogger\", \"artifact\": \"flogger-system-backend\", \"version\": \"0.5.1\" }",
                 "{ \"group\": \"com.google.flogger\", \"artifact\": \"google-extensions\", \"version\": \"0.5.1\" }",
@@ -1355,6 +1354,7 @@
               "fetch_sources": false,
               "fetch_javadoc": false,
               "excluded_artifacts": [
+                "{ \"group\": \"com.google.errorprone\", \"artifact\": \"error_prone_type_annotations\" }",
                 "{ \"group\": \"org.apache.httpcomponents\", \"artifact\": \"httpclient\" }",
                 "{ \"group\": \"org.apache.httpcomponents\", \"artifact\": \"httpcore\" }",
                 "{ \"group\": \"org.eclipse.jgit\", \"artifact\": \"org.eclipse.jgit\" }"
@@ -1431,15 +1431,15 @@
               "downloaded_file_path": "v1/com/beust/jcommander/1.82/jcommander-1.82.jar"
             }
           },
-          "com_github_ben_manes_caffeine_caffeine_3_0_5": {
+          "com_github_ben_manes_caffeine_caffeine_3_3_1": {
             "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_file",
             "attributes": {
-              "sha256": "8a9b54d3506a3b92ee46b217bcee79196b21ca6d52dc2967c686a205fb2f9c15",
+              "sha256": "1f916d052a3f8c0c10951f343f043f176ff2d3c2f9e380e15f0be673c5e67c48",
               "urls": [
-                "https://repo1.maven.org/maven2/com/github/ben-manes/caffeine/caffeine/3.0.5/caffeine-3.0.5.jar",
-                "https://repo.maven.apache.org/maven2/com/github/ben-manes/caffeine/caffeine/3.0.5/caffeine-3.0.5.jar"
+                "https://repo1.maven.org/maven2/com/github/ben-manes/caffeine/caffeine/3.3.1/caffeine-3.3.1.jar",
+                "https://repo.maven.apache.org/maven2/com/github/ben-manes/caffeine/caffeine/3.3.1/caffeine-3.3.1.jar"
               ],
-              "downloaded_file_path": "v1/com/github/ben-manes/caffeine/caffeine/3.0.5/caffeine-3.0.5.jar"
+              "downloaded_file_path": "v1/com/github/ben-manes/caffeine/caffeine/3.3.1/caffeine-3.3.1.jar"
             }
           },
           "com_github_kevinstern_software_and_algorithms_1_0": {
@@ -1541,15 +1541,15 @@
               "downloaded_file_path": "v1/com/google/auto/service/auto-service/1.0/auto-service-1.0.jar"
             }
           },
-          "com_google_auto_service_auto_service_annotations_1_0_1": {
+          "com_google_auto_service_auto_service_annotations_1_1_1": {
             "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_file",
             "attributes": {
-              "sha256": "c7bec54b7b5588b5967e870341091c5691181d954cf2039f1bf0a6eeb837473b",
+              "sha256": "16a76dd00a2650568447f5d6e3a9e2c809d9a42367d56b45215cfb89731f4d24",
               "urls": [
-                "https://repo1.maven.org/maven2/com/google/auto/service/auto-service-annotations/1.0.1/auto-service-annotations-1.0.1.jar",
-                "https://repo.maven.apache.org/maven2/com/google/auto/service/auto-service-annotations/1.0.1/auto-service-annotations-1.0.1.jar"
+                "https://repo1.maven.org/maven2/com/google/auto/service/auto-service-annotations/1.1.1/auto-service-annotations-1.1.1.jar",
+                "https://repo.maven.apache.org/maven2/com/google/auto/service/auto-service-annotations/1.1.1/auto-service-annotations-1.1.1.jar"
               ],
-              "downloaded_file_path": "v1/com/google/auto/service/auto-service-annotations/1.0.1/auto-service-annotations-1.0.1.jar"
+              "downloaded_file_path": "v1/com/google/auto/service/auto-service-annotations/1.1.1/auto-service-annotations-1.1.1.jar"
             }
           },
           "com_google_auto_value_auto_value_1_11_0": {
@@ -1563,15 +1563,15 @@
               "downloaded_file_path": "v1/com/google/auto/value/auto-value/1.11.0/auto-value-1.11.0.jar"
             }
           },
-          "com_google_auto_value_auto_value_annotations_1_11_0": {
+          "com_google_auto_value_auto_value_annotations_1_11_1": {
             "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_file",
             "attributes": {
-              "sha256": "5a055ce4255333b3346e1a8703da5bf8ff049532286fdcd31712d624abe111dd",
+              "sha256": "6c61a11420a5cddf3313888e9d335d5eedfbeb9a8da26591470fbfe61f5bf859",
               "urls": [
-                "https://repo1.maven.org/maven2/com/google/auto/value/auto-value-annotations/1.11.0/auto-value-annotations-1.11.0.jar",
-                "https://repo.maven.apache.org/maven2/com/google/auto/value/auto-value-annotations/1.11.0/auto-value-annotations-1.11.0.jar"
+                "https://repo1.maven.org/maven2/com/google/auto/value/auto-value-annotations/1.11.1/auto-value-annotations-1.11.1.jar",
+                "https://repo.maven.apache.org/maven2/com/google/auto/value/auto-value-annotations/1.11.1/auto-value-annotations-1.11.1.jar"
               ],
-              "downloaded_file_path": "v1/com/google/auto/value/auto-value-annotations/1.11.0/auto-value-annotations-1.11.0.jar"
+              "downloaded_file_path": "v1/com/google/auto/value/auto-value-annotations/1.11.1/auto-value-annotations-1.11.1.jar"
             }
           },
           "com_google_auto_auto_common_1_2_2": {
@@ -1717,59 +1717,48 @@
               "downloaded_file_path": "v1/com/google/dagger/dagger-producers/2.22.1/dagger-producers-2.22.1.jar"
             }
           },
-          "com_google_errorprone_error_prone_annotation_2_32_0": {
+          "com_google_errorprone_error_prone_annotation_2_53_0": {
             "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_file",
             "attributes": {
-              "sha256": "500bb016357244c29a827ca23fb100aef24fadd8f1a1ea9ea5514cb59b333a33",
+              "sha256": "dfc8eb22429f93e9b455893f65daade2933f2eb61e9722946076e34f465c1886",
               "urls": [
-                "https://repo1.maven.org/maven2/com/google/errorprone/error_prone_annotation/2.32.0/error_prone_annotation-2.32.0.jar",
-                "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotation/2.32.0/error_prone_annotation-2.32.0.jar"
+                "https://repo1.maven.org/maven2/com/google/errorprone/error_prone_annotation/2.53.0/error_prone_annotation-2.53.0.jar",
+                "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotation/2.53.0/error_prone_annotation-2.53.0.jar"
               ],
-              "downloaded_file_path": "v1/com/google/errorprone/error_prone_annotation/2.32.0/error_prone_annotation-2.32.0.jar"
+              "downloaded_file_path": "v1/com/google/errorprone/error_prone_annotation/2.53.0/error_prone_annotation-2.53.0.jar"
             }
           },
-          "com_google_errorprone_error_prone_annotations_2_36_0": {
+          "com_google_errorprone_error_prone_annotations_2_53_0": {
             "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_file",
             "attributes": {
-              "sha256": "77440e270b0bc9a249903c5a076c36a722c4886ca4f42675f2903a1c53ed61a5",
+              "sha256": "cd2d6921538eaa749a38b026c7a2bebad8c4d461add3177ddc07187755fac644",
               "urls": [
-                "https://repo1.maven.org/maven2/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0.jar",
-                "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0.jar"
+                "https://repo1.maven.org/maven2/com/google/errorprone/error_prone_annotations/2.53.0/error_prone_annotations-2.53.0.jar",
+                "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.53.0/error_prone_annotations-2.53.0.jar"
               ],
-              "downloaded_file_path": "v1/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0.jar"
+              "downloaded_file_path": "v1/com/google/errorprone/error_prone_annotations/2.53.0/error_prone_annotations-2.53.0.jar"
             }
           },
-          "com_google_errorprone_error_prone_check_api_2_32_0": {
+          "com_google_errorprone_error_prone_check_api_2_53_0": {
             "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_file",
             "attributes": {
-              "sha256": "62062fc689db3bea677d7b49f022b553e243f5549db3f5a836326df2d3b28458",
+              "sha256": "c5ba21965300dd82f463472a692a02d71b0599c8bec4d7c838d1016faa16e6e1",
               "urls": [
-                "https://repo1.maven.org/maven2/com/google/errorprone/error_prone_check_api/2.32.0/error_prone_check_api-2.32.0.jar",
-                "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_check_api/2.32.0/error_prone_check_api-2.32.0.jar"
+                "https://repo1.maven.org/maven2/com/google/errorprone/error_prone_check_api/2.53.0/error_prone_check_api-2.53.0.jar",
+                "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_check_api/2.53.0/error_prone_check_api-2.53.0.jar"
               ],
-              "downloaded_file_path": "v1/com/google/errorprone/error_prone_check_api/2.32.0/error_prone_check_api-2.32.0.jar"
+              "downloaded_file_path": "v1/com/google/errorprone/error_prone_check_api/2.53.0/error_prone_check_api-2.53.0.jar"
             }
           },
-          "com_google_errorprone_error_prone_core_2_32_0": {
+          "com_google_errorprone_error_prone_core_2_53_0": {
             "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_file",
             "attributes": {
-              "sha256": "c11a3ae19c3ddfb74d4525ff77c2a30a3e1c615ee39aff044b89f38f7d4eba8c",
+              "sha256": "921fe27da7e023a7944adac0868178456c66828a697736c6398cbe910a3d9876",
               "urls": [
-                "https://repo1.maven.org/maven2/com/google/errorprone/error_prone_core/2.32.0/error_prone_core-2.32.0.jar",
-                "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_core/2.32.0/error_prone_core-2.32.0.jar"
+                "https://repo1.maven.org/maven2/com/google/errorprone/error_prone_core/2.53.0/error_prone_core-2.53.0.jar",
+                "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_core/2.53.0/error_prone_core-2.53.0.jar"
               ],
-              "downloaded_file_path": "v1/com/google/errorprone/error_prone_core/2.32.0/error_prone_core-2.32.0.jar"
-            }
-          },
-          "com_google_errorprone_error_prone_type_annotations_2_32_0": {
-            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_file",
-            "attributes": {
-              "sha256": "452125d4881a01400ba4a33b45c3d80fac0577afae2f6a474675b62d46958326",
-              "urls": [
-                "https://repo1.maven.org/maven2/com/google/errorprone/error_prone_type_annotations/2.32.0/error_prone_type_annotations-2.32.0.jar",
-                "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_type_annotations/2.32.0/error_prone_type_annotations-2.32.0.jar"
-              ],
-              "downloaded_file_path": "v1/com/google/errorprone/error_prone_type_annotations/2.32.0/error_prone_type_annotations-2.32.0.jar"
+              "downloaded_file_path": "v1/com/google/errorprone/error_prone_core/2.53.0/error_prone_core-2.53.0.jar"
             }
           },
           "com_google_flogger_flogger_0_5_1": {
@@ -1805,6 +1794,17 @@
               "downloaded_file_path": "v1/com/google/flogger/google-extensions/0.5.1/google-extensions-0.5.1.jar"
             }
           },
+          "com_google_googlejavaformat_google_java_format_2_0_0": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_file",
+            "attributes": {
+              "sha256": "7a03f28f7379dcb32e5fc5a6ded62524c4a31e9616e3b477a2f71d7124c5ccad",
+              "urls": [
+                "https://repo1.maven.org/maven2/com/google/googlejavaformat/google-java-format/2.0.0/google-java-format-2.0.0.jar",
+                "https://repo.maven.apache.org/maven2/com/google/googlejavaformat/google-java-format/2.0.0/google-java-format-2.0.0.jar"
+              ],
+              "downloaded_file_path": "v1/com/google/googlejavaformat/google-java-format/2.0.0/google-java-format-2.0.0.jar"
+            }
+          },
           "com_google_guava_failureaccess_1_0_3": {
             "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_file",
             "attributes": {
@@ -1816,15 +1816,15 @@
               "downloaded_file_path": "v1/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar"
             }
           },
-          "com_google_guava_guava_33_4_5_jre": {
+          "com_google_guava_guava_33_8_0_jre": {
             "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_file",
             "attributes": {
-              "sha256": "874b1f0ee75c77c12d069d14c9b8b268b7b2cbd7ce679655c225f4a9942dc9c8",
+              "sha256": "97b79ec3f2c0a6313a0c2df51ce1abdf8907e6531803467b81efcaaf99b35161",
               "urls": [
-                "https://repo1.maven.org/maven2/com/google/guava/guava/33.4.5-jre/guava-33.4.5-jre.jar",
-                "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.4.5-jre/guava-33.4.5-jre.jar"
+                "https://repo1.maven.org/maven2/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.jar",
+                "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.jar"
               ],
-              "downloaded_file_path": "v1/com/google/guava/guava/33.4.5-jre/guava-33.4.5-jre.jar"
+              "downloaded_file_path": "v1/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.jar"
             }
           },
           "com_google_guava_guava_testlib_33_2_1_jre": {
@@ -1882,15 +1882,15 @@
               "downloaded_file_path": "v1/com/google/http-client/google-http-client-gson/1.43.3/google-http-client-gson-1.43.3.jar"
             }
           },
-          "com_google_j2objc_j2objc_annotations_3_0_0": {
+          "com_google_j2objc_j2objc_annotations_3_1": {
             "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_file",
             "attributes": {
-              "sha256": "88241573467ddca44ffd4d74aa04c2bbfd11bf7c17e0c342c94c9de7a70a7c64",
+              "sha256": "84d3a150518485f8140ea99b8a985656749629f6433c92b80c75b36aba3b099b",
               "urls": [
-                "https://repo1.maven.org/maven2/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar",
-                "https://repo.maven.apache.org/maven2/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar"
+                "https://repo1.maven.org/maven2/com/google/j2objc/j2objc-annotations/3.1/j2objc-annotations-3.1.jar",
+                "https://repo.maven.apache.org/maven2/com/google/j2objc/j2objc-annotations/3.1/j2objc-annotations-3.1.jar"
               ],
-              "downloaded_file_path": "v1/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar"
+              "downloaded_file_path": "v1/com/google/j2objc/j2objc-annotations/3.1/j2objc-annotations-3.1.jar"
             }
           },
           "com_google_jimfs_jimfs_1_2": {
@@ -1915,15 +1915,15 @@
               "downloaded_file_path": "v1/com/google/oauth-client/google-oauth-client/1.34.1/google-oauth-client-1.34.1.jar"
             }
           },
-          "com_google_protobuf_protobuf_java_3_25_5": {
+          "com_google_protobuf_protobuf_java_4_36_2": {
             "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_file",
             "attributes": {
-              "sha256": "8540247fad9e06baefa8fb45eb313802d019f485f14300e0f9d6b556ed88e753",
+              "sha256": "0773e72eaf375e1285df330575bfec5bda5da674d544d0e142a17f89c8f754da",
               "urls": [
-                "https://repo1.maven.org/maven2/com/google/protobuf/protobuf-java/3.25.5/protobuf-java-3.25.5.jar",
-                "https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java/3.25.5/protobuf-java-3.25.5.jar"
+                "https://repo1.maven.org/maven2/com/google/protobuf/protobuf-java/4.36.2/protobuf-java-4.36.2.jar",
+                "https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java/4.36.2/protobuf-java-4.36.2.jar"
               ],
-              "downloaded_file_path": "v1/com/google/protobuf/protobuf-java/3.25.5/protobuf-java-3.25.5.jar"
+              "downloaded_file_path": "v1/com/google/protobuf/protobuf-java/4.36.2/protobuf-java-4.36.2.jar"
             }
           },
           "com_google_protobuf_protobuf_javalite_3_25_3": {
@@ -2201,15 +2201,15 @@
               "downloaded_file_path": "v1/io/github/eisop/dataflow-errorprone/3.41.0-eisop1/dataflow-errorprone-3.41.0-eisop1.jar"
             }
           },
-          "io_github_java_diff_utils_java_diff_utils_4_12": {
+          "io_github_java_diff_utils_java_diff_utils_4_18": {
             "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_file",
             "attributes": {
-              "sha256": "9990a2039778f6b4cc94790141c2868864eacee0620c6c459451121a901cd5b5",
+              "sha256": "a20d8f538a1254dde49370cc06466aff7df7e8cbc75d1077e14f5c951d2f8bfa",
               "urls": [
-                "https://repo1.maven.org/maven2/io/github/java-diff-utils/java-diff-utils/4.12/java-diff-utils-4.12.jar",
-                "https://repo.maven.apache.org/maven2/io/github/java-diff-utils/java-diff-utils/4.12/java-diff-utils-4.12.jar"
+                "https://repo1.maven.org/maven2/io/github/java-diff-utils/java-diff-utils/4.18/java-diff-utils-4.18.jar",
+                "https://repo.maven.apache.org/maven2/io/github/java-diff-utils/java-diff-utils/4.18/java-diff-utils-4.18.jar"
               ],
-              "downloaded_file_path": "v1/io/github/java-diff-utils/java-diff-utils/4.12/java-diff-utils-4.12.jar"
+              "downloaded_file_path": "v1/io/github/java-diff-utils/java-diff-utils/4.18/java-diff-utils-4.18.jar"
             }
           },
           "io_grpc_grpc_api_1_66_0": {
@@ -2960,6 +2960,28 @@
               "downloaded_file_path": "v1/org/codehaus/mojo/animal-sniffer-annotations/1.24/animal-sniffer-annotations-1.24.jar"
             }
           },
+          "org_commonmark_commonmark_0_29_0": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_file",
+            "attributes": {
+              "sha256": "4c9b0fa481e36d7176f38e572c134656424cf9601bc190855d0f89478df901c6",
+              "urls": [
+                "https://repo1.maven.org/maven2/org/commonmark/commonmark/0.29.0/commonmark-0.29.0.jar",
+                "https://repo.maven.apache.org/maven2/org/commonmark/commonmark/0.29.0/commonmark-0.29.0.jar"
+              ],
+              "downloaded_file_path": "v1/org/commonmark/commonmark/0.29.0/commonmark-0.29.0.jar"
+            }
+          },
+          "org_commonmark_commonmark_ext_gfm_tables_0_29_0": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_file",
+            "attributes": {
+              "sha256": "f263d284c0795b0ddd6071d4fa969f67d460644c20828e51957ad5aec0d75612",
+              "urls": [
+                "https://repo1.maven.org/maven2/org/commonmark/commonmark-ext-gfm-tables/0.29.0/commonmark-ext-gfm-tables-0.29.0.jar",
+                "https://repo.maven.apache.org/maven2/org/commonmark/commonmark-ext-gfm-tables/0.29.0/commonmark-ext-gfm-tables-0.29.0.jar"
+              ],
+              "downloaded_file_path": "v1/org/commonmark/commonmark-ext-gfm-tables/0.29.0/commonmark-ext-gfm-tables-0.29.0.jar"
+            }
+          },
           "org_hamcrest_hamcrest_core_1_3": {
             "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_file",
             "attributes": {
@@ -3026,15 +3048,15 @@
               "downloaded_file_path": "v1/org/json/json/20231013/json-20231013.jar"
             }
           },
-          "org_jspecify_jspecify_1_0_0": {
+          "org_jspecify_jspecify_1_0_1": {
             "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_file",
             "attributes": {
-              "sha256": "1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab",
+              "sha256": "070d75f261fe4c5b8202508366715f7f2d4660f88c8ef7e6d3575e48c9683b66",
               "urls": [
-                "https://repo1.maven.org/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar",
-                "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar"
+                "https://repo1.maven.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar",
+                "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar"
               ],
-              "downloaded_file_path": "v1/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar"
+              "downloaded_file_path": "v1/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar"
             }
           },
           "org_mockito_mockito_core_5_4_0": {
@@ -3235,15 +3257,15 @@
               "downloaded_file_path": "v1/org/ow2/asm/asm-util/9.2/asm-util-9.2.jar"
             }
           },
-          "org_pcollections_pcollections_4_0_1": {
+          "org_pcollections_pcollections_5_0_0": {
             "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_file",
             "attributes": {
-              "sha256": "1f82766d7c3221930854033bebff5073ea46b43f27326074bbe15d148c18bfb3",
+              "sha256": "d42da212e052cbeedfea5eb20641b74ee574bc02302c584a16718db5376fa92c",
               "urls": [
-                "https://repo1.maven.org/maven2/org/pcollections/pcollections/4.0.1/pcollections-4.0.1.jar",
-                "https://repo.maven.apache.org/maven2/org/pcollections/pcollections/4.0.1/pcollections-4.0.1.jar"
+                "https://repo1.maven.org/maven2/org/pcollections/pcollections/5.0.0/pcollections-5.0.0.jar",
+                "https://repo.maven.apache.org/maven2/org/pcollections/pcollections/5.0.0/pcollections-5.0.0.jar"
               ],
-              "downloaded_file_path": "v1/org/pcollections/pcollections/4.0.1/pcollections-4.0.1.jar"
+              "downloaded_file_path": "v1/org/pcollections/pcollections/5.0.0/pcollections-5.0.0.jar"
             }
           },
           "org_reactivestreams_reactive_streams_1_0_3": {
@@ -3255,6 +3277,17 @@
                 "https://repo.maven.apache.org/maven2/org/reactivestreams/reactive-streams/1.0.3/reactive-streams-1.0.3.jar"
               ],
               "downloaded_file_path": "v1/org/reactivestreams/reactive-streams/1.0.3/reactive-streams-1.0.3.jar"
+            }
+          },
+          "org_safere_safere_1_1_0": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_file",
+            "attributes": {
+              "sha256": "2e5cdb15a1ada9927b5d520ec99d3f3e52a7f65d1984b7254832216330db6359",
+              "urls": [
+                "https://repo1.maven.org/maven2/org/safere/safere/1.1.0/safere-1.1.0.jar",
+                "https://repo.maven.apache.org/maven2/org/safere/safere/1.1.0/safere-1.1.0.jar"
+              ],
+              "downloaded_file_path": "v1/org/safere/safere/1.1.0/safere-1.1.0.jar"
             }
           },
           "org_slf4j_slf4j_api_1_7_25": {
@@ -3290,15 +3323,15 @@
               "downloaded_file_path": "v1/org/tukaani/xz/1.9/xz-1.9.jar"
             }
           },
-          "org_yaml_snakeyaml_2_0": {
+          "org_yaml_snakeyaml_2_7": {
             "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_file",
             "attributes": {
-              "sha256": "880c9d896e4b74a06c549c15ca496450165d6909fa15d7e662bee8f6a66d7afa",
+              "sha256": "2e194eba45a67dee19a4e272f4a04b18de8054e9f598b094382f6dae0b0e4b5e",
               "urls": [
-                "https://repo1.maven.org/maven2/org/yaml/snakeyaml/2.0/snakeyaml-2.0.jar",
-                "https://repo.maven.apache.org/maven2/org/yaml/snakeyaml/2.0/snakeyaml-2.0.jar"
+                "https://repo1.maven.org/maven2/org/yaml/snakeyaml/2.7/snakeyaml-2.7.jar",
+                "https://repo.maven.apache.org/maven2/org/yaml/snakeyaml/2.7/snakeyaml-2.7.jar"
               ],
-              "downloaded_file_path": "v1/org/yaml/snakeyaml/2.0/snakeyaml-2.0.jar"
+              "downloaded_file_path": "v1/org/yaml/snakeyaml/2.7/snakeyaml-2.7.jar"
             }
           },
           "maven": {
@@ -3335,11 +3368,10 @@
                 "{ \"group\": \"com.google.code.findbugs\", \"artifact\": \"jsr305\", \"version\": \"3.0.2\" }",
                 "{ \"group\": \"com.google.code.gson\", \"artifact\": \"gson\", \"version\": \"2.10.1\" }",
                 "{ \"group\": \"com.google.code.java-allocation-instrumenter\", \"artifact\": \"java-allocation-instrumenter\", \"version\": \"3.3.4\" }",
-                "{ \"group\": \"com.google.errorprone\", \"artifact\": \"error_prone_annotation\", \"version\": \"2.32.0\" }",
-                "{ \"group\": \"com.google.errorprone\", \"artifact\": \"error_prone_annotations\", \"version\": \"2.32.0\" }",
-                "{ \"group\": \"com.google.errorprone\", \"artifact\": \"error_prone_check_api\", \"version\": \"2.32.0\" }",
-                "{ \"group\": \"com.google.errorprone\", \"artifact\": \"error_prone_core\", \"version\": \"2.32.0\" }",
-                "{ \"group\": \"com.google.errorprone\", \"artifact\": \"error_prone_type_annotations\", \"version\": \"2.32.0\" }",
+                "{ \"group\": \"com.google.errorprone\", \"artifact\": \"error_prone_annotation\", \"version\": \"2.53.0\" }",
+                "{ \"group\": \"com.google.errorprone\", \"artifact\": \"error_prone_annotations\", \"version\": \"2.53.0\" }",
+                "{ \"group\": \"com.google.errorprone\", \"artifact\": \"error_prone_check_api\", \"version\": \"2.53.0\" }",
+                "{ \"group\": \"com.google.errorprone\", \"artifact\": \"error_prone_core\", \"version\": \"2.53.0\" }",
                 "{ \"group\": \"com.google.flogger\", \"artifact\": \"flogger\", \"version\": \"0.5.1\" }",
                 "{ \"group\": \"com.google.flogger\", \"artifact\": \"flogger-system-backend\", \"version\": \"0.5.1\" }",
                 "{ \"group\": \"com.google.flogger\", \"artifact\": \"google-extensions\", \"version\": \"0.5.1\" }",
@@ -3504,6 +3536,7 @@
               "aar_import_bzl_label": "@build_bazel_rules_android//android:rules.bzl",
               "duplicate_version_warning": "warn",
               "excluded_artifacts": [
+                "{ \"group\": \"com.google.errorprone\", \"artifact\": \"error_prone_type_annotations\" }",
                 "{ \"group\": \"org.apache.httpcomponents\", \"artifact\": \"httpclient\" }",
                 "{ \"group\": \"org.apache.httpcomponents\", \"artifact\": \"httpcore\" }",
                 "{ \"group\": \"org.eclipse.jgit\", \"artifact\": \"org.eclipse.jgit\" }"
