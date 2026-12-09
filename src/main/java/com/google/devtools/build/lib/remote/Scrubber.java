@@ -31,6 +31,7 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
@@ -115,6 +116,13 @@ public class Scrubber {
     private final boolean scrubParamFiles;
     private final boolean debug = false;
 
+    // Whether an exec path matches omittedInputPatterns / omittedInputPatternsExternal. Each
+    // decision depends on the path alone, and the same paths come back for every action that has
+    // them as inputs, so a match is computed once per path rather than once per input of every
+    // spawn.
+    private final ConcurrentHashMap<PathFragment, Boolean> omittedInputMatches;
+    private final ConcurrentHashMap<PathFragment, Boolean> omittedInputExternalMatches;
+
     private SpawnScrubber(Config.Rule ruleProto) {
       Config.Matcher matcherProto = ruleProto.getMatcher();
       this.mnemonicPattern = Pattern.compile(emptyToAll(matcherProto.getMnemonic()));
@@ -138,6 +146,8 @@ public class Scrubber {
               .collect(toImmutableMap(r -> Pattern.compile(r.getSource()), r -> r.getTarget()));
       this.salt = ruleProto.getTransform().getSalt();
       this.scrubParamFiles = false;
+      this.omittedInputMatches = new ConcurrentHashMap<>();
+      this.omittedInputExternalMatches = new ConcurrentHashMap<>();
     }
 
     private SpawnScrubber(SpawnScrubber base, boolean scrubParamFiles) {
@@ -151,6 +161,8 @@ public class Scrubber {
       this.omittedEnvVars = base.omittedEnvVars;
       this.salt = base.salt;
       this.scrubParamFiles = scrubParamFiles;
+      this.omittedInputMatches = base.omittedInputMatches;
+      this.omittedInputExternalMatches = base.omittedInputExternalMatches;
     }
 
     /** Returns a new SpawnScrubber identical to this one but with param file scrubbing enabled. */
@@ -183,22 +195,41 @@ public class Scrubber {
 
     /** Whether an input with the given exec-relative path should be omitted from the cache key. */
     public boolean shouldOmitInput(PathFragment execPath, Spawn spawn) {
-      for (Pattern pattern : omittedInputPatterns) {
-        if (pattern.matcher(execPath.getPathString()).matches()) {
-          return true;
-        }
+      if (anyMatches(omittedInputPatterns, omittedInputMatches, execPath)) {
+        return true;
       }
-      if (isMainRepo(spawn) && isInputExternal(execPath, spawn)) {
-        for (Pattern pattern : omittedInputPatternsExternal) {
-          if (pattern.matcher(execPath.getPathString()).matches()) {
-            if (debug) {
-              System.err.println("Skipping " + execPath.getPathString() + " for: " + spawn.getResourceOwner().getOwner().getLabel() + " [" + spawn.getMnemonic() + "]");
-            }
-            return true;
-          }
+      if (isMainRepo(spawn)
+          && isInputExternal(execPath, spawn)
+          && anyMatches(omittedInputPatternsExternal, omittedInputExternalMatches, execPath)) {
+        if (debug) {
+          System.err.println("Skipping " + execPath.getPathString() + " for: " + spawn.getResourceOwner().getOwner().getLabel() + " [" + spawn.getMnemonic() + "]");
         }
+        return true;
       }
       return false;
+    }
+
+    private static boolean anyMatches(
+        ImmutableList<Pattern> patterns,
+        ConcurrentHashMap<PathFragment, Boolean> matches,
+        PathFragment execPath) {
+      if (patterns.isEmpty()) {
+        return false;
+      }
+      Boolean known = matches.get(execPath);
+      if (known != null) {
+        return known;
+      }
+      String path = execPath.getPathString();
+      boolean match = false;
+      for (Pattern pattern : patterns) {
+        if (pattern.matcher(path).matches()) {
+          match = true;
+          break;
+        }
+      }
+      matches.put(execPath, match);
+      return match;
     }
 
     /** Transforms a command line argument. */
